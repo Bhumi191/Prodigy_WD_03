@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bloom & Play | Tic Tac Toe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Decorative background -->
+    <div class="background-pattern">
+        <span class="flower flower-1">✿</span>
+        <span class="flower flower-2">✿</span>
+        <span class="flower flower-3">❀</span>
+        <span class="flower flower-4">✿</span>
+        <span class="flower flower-5">❀</span>
+
+        <span class="heart heart-1">♡</span>
+        <span class="heart heart-2">♡</span>
+        <span class="heart heart-3">♥</span>
+        <span class="heart heart-4">♡</span>
+
+        <span class="dot dot-1"></span>
+        <span class="dot dot-2"></span>
+        <span class="dot dot-3"></span>
+        <span class="dot dot-4"></span>
+        <span class="dot dot-5"></span>
+    </div>
+
+
+    <!-- Main wrapper -->
+    <main class="app">
+
+        <!-- Header -->
+        <header class="hero">
+
+            <div class="logo-circle">
+                <span>✿</span>
+            </div>
+
+            <div>
+                <p class="eyebrow">A LITTLE GAME OF</p>
+                <h1>Bloom & <span>Play</span></h1>
+                <p class="subtitle">
+                    Three in a row, a little bit of strategy,
+                    and lots of fun.
+                </p>
+            </div>
+
+        </header>
+
+
+        <!-- Mode selector -->
+        <section class="mode-section">
+
+            <button class="mode-btn active" data-mode="friend">
+                <span class="mode-icon">♡</span>
+                <span>
+                    <strong>Two Players</strong>
+                    <small>Play with a friend</small>
+                </span>
+            </button>
+
+            <button class="mode-btn" data-mode="ai">
+                <span class="mode-icon">✦</span>
+                <span>
+                    <strong>Play with AI</strong>
+                    <small>Challenge the computer</small>
+                </span>
+            </button>
+
+        </section>
+
+
+        <!-- Game card -->
+        <section class="game-card">
+
+            <!-- Top status -->
+            <div class="game-top">
+
+                <div class="player-card player-x active-player" id="playerXCard">
+                    <div class="player-symbol x-symbol">X</div>
+                    <div>
+                        <span>Player</span>
+                        <strong id="playerXName">You</strong>
+                    </div>
+                </div>
+
+                <div class="turn-indicator">
+                    <span class="turn-dot"></span>
+                    <p id="turnText">X's turn</p>
+                </div>
+
+                <div class="player-card player-o" id="playerOCard">
+                    <div class="player-symbol o-symbol">O</div>
+                    <div>
+                        <span>Player</span>
+                        <strong id="playerOName">Friend</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Board -->
+            <div class="board-wrapper">
+
+                <div class="winning-message" id="winningMessage">
+                    <span id="winningText">You won!</span>
+                </div>
+
+                <div class="board" id="board">
+
+                    <button class="cell" data-index="0"></button>
+                    <button class="cell" data-index="1"></button>
+                    <button class="cell" data-index="2"></button>
+
+                    <button class="cell" data-index="3"></button>
+                    <button class="cell" data-index="4"></button>
+                    <button class="cell" data-index="5"></button>
+
+                    <button class="cell" data-index="6"></button>
+                    <button class="cell" data-index="7"></button>
+                    <button class="cell" data-index="8"></button>
+
+                    <div class="win-line" id="winLine"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Controls -->
+            <div class="controls">
+
+                <button class="restart-btn" id="restartBtn">
+                    <span>↻</span>
+                    New Game
+                </button>
+
+                <button class="reset-score-btn" id="resetScoreBtn">
+                    Reset Score
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Scoreboard -->
+        <section class="score-section">
+
+            <div class="score-box">
+                <span class="score-label">YOU</span>
+                <strong id="scoreX">0</strong>
+                <small>Wins</small>
+            </div>
+
+            <div class="score-middle">
+                <span>VS</span>
+                <div class="mini-flower">✿</div>
+            </div>
+
+            <div class="score-box">
+                <span class="score-label" id="scoreOName">FRIEND</span>
+                <strong id="scoreO">0</strong>
+                <small>Wins</small>
+            </div>
+
+            <div class="score-box draws-box">
+                <span class="score-label">DRAWS</span>
+                <strong id="scoreDraw">0</strong>
+                <small>Games</small>
+            </div>
+
+        </section>
+
+
+        <!-- Footer quote -->
+        <footer>
+            <span>made with</span>
+            <span class="footer-heart">♥</span>
+            <span>and a little strategy</span>
+        </footer>
+
+    </main>
+
+
+    <!-- Win modal -->
+    <div class="modal-overlay" id="modal">
+
+        <div class="modal">
+
+            <div class="modal-flower">✿</div>
+
+            <p class="modal-small">GAME OVER</p>
+
+            <h2 id="modalTitle">You Won!</h2>
+
+            <p id="modalMessage">
+                That was a lovely move.
+            </p>
+
+            <button id="modalButton">
+                Play Again
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
